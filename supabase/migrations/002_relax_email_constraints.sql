@@ -54,7 +54,12 @@ ALTER TABLE public.applications ADD CONSTRAINT applications_status_valid CHECK (
   status IN ('Submitted','Under Review','Round 1 Shortlisted','Round 1 Rejected','Round 2 Shortlisted','Selected','Waitlisted','Rejected')
 );
 
--- Step 4: Create or update admin account
+-- Step 4: Create or update admin accounts
 INSERT INTO public.users (email, name, roles, permissions, disabled)
-VALUES ('me.coder.in@gmail.com', 'Admin', '{SUPER_ADMIN}', '{}', false)
-ON CONFLICT (email) DO UPDATE SET roles = '{SUPER_ADMIN}';
+VALUES 
+  ('me.coder.in@gmail.com', 'Admin', '{SUPER_ADMIN}', '{}', false),
+  ('shubham.shivdayalsingh@gmail.com', 'Shubham Shivdayal Singh', '{SUPER_ADMIN}', '{}', false)
+ON CONFLICT (email) DO UPDATE SET 
+  roles = '{SUPER_ADMIN}',
+  disabled = false;
+
